@@ -1,0 +1,6 @@
+apiVersion: v2
+name: spark-iceberg-job
+description: A Helm chart for my Spark Iceberg Job
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

@@ -1,0 +1,27 @@
+apiVersion: "sparkoperator.k8s.io/v1beta2"
+kind: SparkApplication
+metadata:
+  name: {{ .Release.Name }}
+  namespace: default
+spec:
+  type: Java
+  mode: cluster
+  image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+  imagePullPolicy: Never # Critical for local images
+  mainClass: com.example.iceberg.App
+  mainApplicationFile: "local:///opt/spark/jars/app.jar"
+  sparkVersion: "3.5.3"
+  restartPolicy:
+    type: Never # Keep driver pod for debugging
+  driver:
+    cores: {{ .Values.spark.driver.cores }}
+    memory: {{ .Values.spark.driver.memory }}
+    serviceAccount: {{ .Values.spark.driver.serviceAccount }}
+    labels:
+      version: 3.5.3
+  executor:
+    cores: {{ .Values.spark.executor.cores }}
+    instances: {{ .Values.spark.executor.instances }}
+    memory: {{ .Values.spark.executor.memory }}
+    labels:
+      version: 3.5.3
